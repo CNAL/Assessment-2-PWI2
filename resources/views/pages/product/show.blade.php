@@ -4,6 +4,9 @@
 <h1>Daftar produk kami</h1>
 <hr>
 <a href="/product/addProduct" class="btn btn-primary mb-3">Tambah Data</a>
+@if (session('message'))
+<div class="alert alert-success" role="alert">{{ session('message') }}</div>
+@endif
 <div class="card">
     <div class="card-header">Produk Kami</div>
     <div class="alert alert-primary">
@@ -22,7 +25,7 @@
             <tbody>
                 @foreach ($data_produk as $item)
                 <tr>
-                    <th scope="row" class="text-center">{{ $loop->iteration }}</th>
+                    <th scope="row" class="text-center">{{ ($data_produk->perPage() * ($data_produk->currentPage() - 1)) + $loop->iteration }}</th>
                     <td>{{ $item->name_product }}</td>
                     <td class="text-center">{{ $item->stock_product }}</td>
                     <td>Rp. {{ number_format($item->price_product, 0, ',', '.') }}</td>
@@ -35,6 +38,12 @@
                 @endforeach
             </tbody>
         </table>
+        {{ $data_produk->links('pagination::bootstrap-5') }}
+        <div class="mt-2" id="status-pagination">
+            Halaman: {{ $data_produk->currentPage() }}<br>
+            Jumlah Data: {{ $data_produk->total() }}<br>
+            Data Per Halaman: {{ $data_produk->perPage() }}
+        </div>
     </div>
 </div>
 @endsection

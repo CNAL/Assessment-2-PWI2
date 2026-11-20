@@ -3,27 +3,49 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    // Menampilkan halaman daftar produk
     public function index()
     {
-        $data = [
-            'sName'    => 'Celestial Shop',
+        return view('pages.product.show', [
+            'sName' => 'Celestial Shop',
             'sAddress' => 'Canterlot Street',
-            'sStatus'  => 'Buka',
-        ];
-
-        return view('pages.product.show', $data + [
-            'data_produk' => Product::orderBy('id_product')->get(),
+            'sStatus' => 'Buka',
+            'data_produk' => Product::orderBy('id_product', 'desc')->paginate(10),
         ]);
     }
 
-    // Menampilkan halaman tambah produk
     public function addProduct()
     {
         return view('pages.product.addProduct');
     }
-}
 
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name_product' => 'required|string|min:4|max:20',
+            'stock_product' => 'required|integer|min:0',
+            'price_product' => 'required|integer|min:0',
+            'desc_product' => 'required|string',
+        ], [
+            'name_product.required' => 'Nama produk wajib diisi.',
+            'name_product.string' => 'Nama produk harus berupa teks.',
+            'name_product.min' => 'Nama produk minimal 4 karakter.',
+            'name_product.max' => 'Nama produk maksimal 20 karakter.',
+            'stock_product.required' => 'Stok produk wajib diisi.',
+            'stock_product.integer' => 'Stok produk harus berupa angka bulat.',
+            'stock_product.min' => 'Stok produk tidak boleh kurang dari 0.',
+            'price_product.required' => 'Harga produk wajib diisi.',
+            'price_product.integer' => 'Harga produk harus berupa angka bulat.',
+            'price_product.min' => 'Harga produk tidak boleh kurang dari 0.',
+            'desc_product.required' => 'Deskripsi produk wajib diisi.',
+            'desc_product.string' => 'Deskripsi produk harus berupa teks.',
+        ]);
+
+        Product::create($validated + ['id_category' => rand(1, 3)]);
+
+        return redirect('/product')->with('message', 'Data Berhasil Ditambahkan');
+    }
+}

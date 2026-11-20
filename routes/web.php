@@ -28,3 +28,6 @@ Route::get('/sapa', [SapaController::class, 'index']);
 use App\Http\Controllers\MahasiswaController;
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+// Menyimpan produk setelah validasi input.
+Route::post('/product', [ProductController::class, 'store']);
