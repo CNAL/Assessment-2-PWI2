@@ -23,7 +23,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($data_produk as $item)
+                @forelse ($data_produk as $item)
                 <tr>
                     <th scope="row" class="text-center">{{ ($data_produk->perPage() * ($data_produk->currentPage() - 1)) + $loop->iteration }}</th>
                     <td>{{ $item->name_product }}</td>
@@ -31,11 +31,14 @@
                     <td>Rp. {{ number_format($item->price_product, 0, ',', '.') }}</td>
                     <td>{{ $item->desc_product }}</td>
                     <td>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                        <button type="button" class="btn btn-warning btn-sm">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#hapus{{ $item->id_product }}">Hapus</button>
+                        <a href="{{ url('/product/' . $item->id_product . '/edit') }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ url('/product/' . $item->id_product) }}" class="btn btn-info btn-sm">Detail</a>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr><td colspan="6" class="text-center">Belum ada data produk.</td></tr>
+                @endforelse
             </tbody>
         </table>
         {{ $data_produk->links('pagination::bootstrap-5') }}
@@ -46,5 +49,25 @@
         </div>
     </div>
 </div>
+@foreach ($data_produk as $item)
+<div class="modal fade" id="hapus{{ $item->id_product }}" tabindex="-1" aria-labelledby="hapusLabel{{ $item->id_product }}" aria-hidden="true">
+    <div class="modal-dialog">
+        <form action="{{ url('/product/' . $item->id_product) }}" method="POST" class="modal-content">
+            @csrf
+            @method('DELETE')
+            <div class="modal-header">
+                <h5 class="modal-title" id="hapusLabel{{ $item->id_product }}">Konfirmasi Hapus Produk</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">Apakah Anda yakin akan menghapus produk <strong>{{ $item->name_product }}</strong>?</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-danger">Hapus Data</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endforeach
 @endsection
+
 

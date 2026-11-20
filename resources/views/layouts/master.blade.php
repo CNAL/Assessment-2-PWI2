@@ -21,6 +21,7 @@
                     <li class="nav-item"><a class="nav-link" href="/about">Tentang Kami</a></li>
                     <li class="nav-item"><a class="nav-link" href="/contact">Kontak</a></li>
                     <li class="nav-item"><a class="nav-link" href="/product">Produk Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/category">Kategori Produk</a></li>
                 </ul>
             </div>
         </div>
@@ -33,3 +34,4 @@
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>
+

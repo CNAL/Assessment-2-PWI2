@@ -24,7 +24,16 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $validated = $this->validateProduct($request);
+
+        Product::create($validated + ['id_category' => rand(1, 3)]);
+
+        return redirect('/product')->with('message', 'Data Berhasil Ditambahkan');
+    }
+
+    private function validateProduct(Request $request): array
+    {
+        return $request->validate([
             'name_product' => 'required|string|min:4|max:20',
             'stock_product' => 'required|integer|min:0',
             'price_product' => 'required|integer|min:0',
@@ -44,8 +53,35 @@ class ProductController extends Controller
             'desc_product.string' => 'Deskripsi produk harus berupa teks.',
         ]);
 
-        Product::create($validated + ['id_category' => rand(1, 3)]);
+    }
 
-        return redirect('/product')->with('message', 'Data Berhasil Ditambahkan');
+    public function show(string $id)
+    {
+        return view('pages.product.detail', [
+            'detail_produk' => Product::findOrFail($id),
+        ]);
+    }
+
+    public function edit(string $id)
+    {
+        return view('pages.product.editProduct', [
+            'updated_produk' => Product::findOrFail($id),
+        ]);
+    }
+
+    public function update(Request $request, string $id)
+    {
+        $product = Product::findOrFail($id);
+        $product->update($this->validateProduct($request));
+
+        return redirect('/product')->with('message', 'Data Berhasil Diupdate');
+    }
+
+    public function destroy(string $id)
+    {
+        Product::findOrFail($id)->delete();
+
+        return redirect('/product')->with('message', 'Data Berhasil Dihapus');
     }
 }
+
