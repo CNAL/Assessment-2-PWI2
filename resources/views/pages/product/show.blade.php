@@ -56,7 +56,7 @@
             @csrf
             @method('DELETE')
             <div class="modal-header">
-                <h5 class="modal-title" id="hapusLabel{{ $item->id_product }}">Konfirmasi Hapus Produk</h5>
+                <h5 class="modal-title" id="hapusLabel{{ $item->id_product }}">KONFIRMASI ULANG !!!</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">Apakah Anda yakin akan menghapus produk <strong>{{ $item->name_product }}</strong>?</div>
